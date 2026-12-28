@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #0a0a0d;
+  --color-surface: #121319;
+  --color-surface-2: #181a22;
+  --color-surface-3: #20232e;
+  --color-crimson: #ff3b30;
+  --color-crimson-deep: #d9261c;
+  --color-gold: #f5b942;
+  --color-ice: #38bdf8;
+  --color-emerald: #22c55e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0a0a0d;
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0e13;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #272a36;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3f50;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(24, 26, 34, 0.88) 0%, rgba(16, 17, 23, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.ring-glow {
+  background:
+    radial-gradient(600px circle at 50% 0%, rgba(255, 59, 48, 0.14), transparent 55%),
+    radial-gradient(500px circle at 85% 20%, rgba(245, 185, 66, 0.08), transparent 50%),
+    #0a0a0d;
+}
+
+.punch-pulse {
+  animation: punchPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes punchPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  45% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-slow {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+input[type="range"].box-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+input[type="range"].box-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ff3b30;
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 59, 48, 0.55);
+}
+input[type="range"].box-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ff3b30;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
